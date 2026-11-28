@@ -41,6 +41,7 @@
         "robots/kittenbotnanobit.ts",
         "robots/kittenbottabbybot.ts",
         "robots/kitronikmotordriverrccar.ts",
+        "robots/kitronikmovemotor.ts",
         "robots/inksmithk8.ts",
         "robots/sim.ts",
         "constants.ts",

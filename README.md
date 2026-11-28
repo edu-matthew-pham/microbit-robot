@@ -15,6 +15,7 @@ This library is compatible with micro:bit V2, V1 and Calliope mini V3. However, 
 -   [Forward Educations Smart Vehicle Kit](#fwdedu)
 -   [InkSmith K8](#inksmith-k8)
 -   [KeyStudio KS0426 Mini Smart Robot](#keystudio-mini)
+-   [Kitronik :MOVE Motor](#kitronik-move-motor)
 -   [KittenBot Tabbybot](#kittenbot-TabbyBot)
 -   [KittenBot MiniLFR](#kittenbot-mlfr)
 -   [KittenBot Robotbit](#kittenbot-robotbit)
@@ -303,6 +304,12 @@ Use micro:code to remote control a robot using this library.
 ![Photograph of the Tiny:bit](https://microsoft.github.io/microbit-robot/assets/images/tinybit.jpeg)
 
 -   [Home](http://www.yahboom.net/study/Tiny:bit)
+
+### Kitronik :MOVE Motor <a id="kitronik-move-motor"></a>
+
+-   [Home](https://www.kitronik.co.uk/5683)
+
+Supports board versions V1.0, V1.3 and V3.1. The version is detected when the robot starts.
 
 ### Kitronik Motor Driver V2 RC Car <a id="kitronik-motor-driver-rc-car"></a>
 
