@@ -1,8 +1,13 @@
 namespace robot.robots {
     export let sensorsUsed = Sensors.None
 
+    let lastSimMsg = ""
+    let lastSimTime = 0
+
     /**
-     * Sends the robot state to the simulator
+     * Sends the robot state to the simulator. Called every few ms, so it only
+     * sends when the state has changed, or every 50 ms (so sensor readings stay fresh) to keep the simulator
+     * in touch; sending every call floods the page and makes it stutter.
      */
     //% shim=TD_NOOP
     export function sendSim() {
@@ -21,7 +26,12 @@ namespace robot.robots {
             arms: r.currentArmAngles
         }
         if (r.robot.productId) msg.productId = r.robot.productId
-        control.simmessages.send("robot", Buffer.fromUTF8(JSON.stringify(msg)), false)
+        const text = JSON.stringify(msg)
+        const now = control.millis()
+        if (text === lastSimMsg && now - lastSimTime < 50) return
+        lastSimMsg = text
+        lastSimTime = now
+        control.simmessages.send("robot", Buffer.fromUTF8(text), false)
     }
 
     function handleRobotMessage(b: Buffer) {
