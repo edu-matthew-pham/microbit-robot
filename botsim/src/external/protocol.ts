@@ -152,6 +152,10 @@ export namespace robot.robots {
         motorRight: number
         armAperture: number
         /**
+         * Angle of each arm in degrees (0 to 180), indexed like robot arm blocks
+         */
+        arms?: number[]
+        /**
          * RGB 24bit color
          */
         color: number

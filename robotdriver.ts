@@ -69,6 +69,10 @@ namespace robot {
         currentTurnRatio = 0
         private targetTurnRatio: number = 0
         currentThrottle: number[]
+        /**
+         * Last angle sent to each arm, in degrees (reported to the simulator)
+         */
+        currentArmAngles: number[] = []
         radioGroup: number
         useRadio: boolean = false
 
@@ -343,7 +347,29 @@ namespace robot {
             const arms = this.robot.arms
             if (arms) {
                 const arm = arms[index]
-                if (arm) arm.open(a)
+                if (arm) {
+                    arm.open(a)
+                    this.currentArmAngles[index] =
+                        arm instanceof drivers.ServoArm
+                            ? Math.map(a, 0, 100, (arm as drivers.ServoArm).minAngle, (arm as drivers.ServoArm).maxAngle)
+                            : Math.map(a, 0, 100, 0, 180)
+                }
+            }
+        }
+
+        armAngle(index: number, degrees: number) {
+            this.start()
+            const d = Math.clamp(0, 180, Math.round(degrees))
+            const arms = this.robot.arms
+            if (arms) {
+                const arm = arms[index]
+                if (arm) {
+                    // servo arms take the angle directly; other arms map it onto open %
+                    if (arm instanceof drivers.ServoArm)
+                        (arm as drivers.ServoArm).angle(d)
+                    else arm.open(Math.round(Math.map(d, 0, 180, 0, 100)))
+                    this.currentArmAngles[index] = d
+                }
             }
         }
 

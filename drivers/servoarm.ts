@@ -15,6 +15,9 @@ namespace robot.drivers {
             )
             pins.servoWritePin(this.pin, angle)
         }
+        angle(degrees: number): void {
+            pins.servoWritePin(this.pin, Math.clamp(0, 180, Math.round(degrees)))
+        }
     }
 
     // fixed angle mappping to 3D printed arm

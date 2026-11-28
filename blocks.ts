@@ -96,6 +96,25 @@ namespace robot {
     }
 
     /**
+     * Moves a servo arm to an angle, from 0 to 180 degrees.
+     * Use it for arms that swing, such as dance moves.
+     * @param angle the servo angle in degrees, from 0 to 180
+     */
+    //% weight=4
+    //% group="Accessories"
+    //% block="robot arm $index angle $angle °"
+    //% blockid="mbitrobotarmangle"
+    //% index.min=0
+    //% index.max=1
+    //% angle.min=0
+    //% angle.max=180
+    //% angle.defl=90
+    export function armAngle(index: number, angle: number) {
+        const robot = RobotDriver.instance()
+        robot.armAngle(index, angle)
+    }
+
+    /**
      * Sets the LED color
      */
     //% blockid="mbitrobotsetcolor" block="robot set color $rgb"

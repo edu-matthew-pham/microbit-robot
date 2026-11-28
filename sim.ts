@@ -17,7 +17,8 @@ namespace robot.robots {
             motorRight: r.currentThrottle[1],
             color: r.currentColor,
             assists: r.assists,
-            sensors: sensorsUsed
+            sensors: sensorsUsed,
+            arms: r.currentArmAngles
         }
         if (r.robot.productId) msg.productId = r.robot.productId
         control.simmessages.send("robot", Buffer.fromUTF8(JSON.stringify(msg)), false)

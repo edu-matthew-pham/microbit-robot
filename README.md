@@ -148,6 +148,15 @@ input.onButtonPressed(Button.B, () => {
 })
 ```
 
+Swing a servo arm to an angle, from 0 to 180 degrees (useful for dance moves)
+
+```blocks
+input.onButtonPressed(Button.A, () => {
+    robot.armAngle(0, 30)
+    robot.armAngle(1, 150)
+})
+```
+
 ### LEDS and music
 
 -   set LED and headlights color

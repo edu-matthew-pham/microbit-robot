@@ -21,8 +21,8 @@ namespace robot {
                 false // TODO: confirm polarity on hardware
             )
             this.arms = [
-                new drivers.ServoArm(45, 135, AnalogPin.P15),
-                new drivers.ServoArm(45, 135, AnalogPin.P16),
+                new drivers.ServoArm(0, 180, AnalogPin.P15),
+                new drivers.ServoArm(0, 180, AnalogPin.P16),
             ]
         }
 
