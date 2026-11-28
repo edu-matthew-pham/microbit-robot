@@ -1,4 +1,14 @@
 namespace robot.drivers {
+    /**
+     * Sets a servo angle (0-180) with the same pulse servoWritePin uses on the
+     * micro:bit (500-2500 us). servoSetPulse is used because servoWritePin makes
+     * the simulator draw servo parts, which resizes it and moves the board.
+     */
+    export function writeServoAngle(pin: AnalogPin, degrees: number) {
+        const angle = Math.clamp(0, 180, Math.round(degrees))
+        pins.servoSetPulse(pin, 500 + Math.idiv(angle * 2000, 180))
+    }
+
     export class ServoArm implements Arm {
         pulseUs?: number
         constructor(
@@ -13,10 +23,10 @@ namespace robot.drivers {
             const angle = Math.round(
                 Math.map(aperture, 0, 100, this.minAngle, this.maxAngle)
             )
-            pins.servoWritePin(this.pin, angle)
+            writeServoAngle(this.pin, angle)
         }
         angle(degrees: number): void {
-            pins.servoWritePin(this.pin, Math.clamp(0, 180, Math.round(degrees)))
+            writeServoAngle(this.pin, degrees)
         }
     }
 
@@ -30,9 +40,9 @@ namespace robot.drivers {
         start() { }
         open(aperture: number) {
             if (aperture > 50) {
-                pins.servoWritePin(this.pin, this.minAngle)
+                writeServoAngle(this.pin, this.minAngle)
             } else {
-                pins.servoWritePin(this.pin, this.maxAngle)
+                writeServoAngle(this.pin, this.maxAngle)
             }
         }
     }
