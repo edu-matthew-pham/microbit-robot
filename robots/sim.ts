@@ -8,6 +8,8 @@ namespace robot.robots {
 
             this.lineDetectors = new drivers.SimLineDetectors()
             this.sonar = new drivers.SimSonar()
+            // keep the arms so arm blocks work (and report angles) in the simulator
+            this.arms = p.arms
 
             // copy parameters to presever characteristices
             // TODO: validate this make sense
