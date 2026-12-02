@@ -6,6 +6,8 @@ This library is compatible with micro:bit V2, V1 and Calliope mini V3. However, 
 
 > The library is still in beta and is subject to changes.
 
+> **This fork** adds the Kitronik :MOVE Motor and servo arm angles. What every block does underneath: [REFERENCE.md](REFERENCE.md).
+
 ![3 micro:bit robots](https://microsoft.github.io/microbit-robot/assets/images/robots.jpg)
 
 -   [DFRobot Maqueen](#dfrobot-maq)
